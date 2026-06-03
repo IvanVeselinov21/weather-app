@@ -76,6 +76,85 @@ h1 {
 .app.dark h1 { color: #e8f0ff; }
 .app.light h1 { color: #0f172a; }
 
+.auth-panel {
+  width: 100%;
+  max-width: 560px;
+}
+
+.auth-form,
+.auth-user {
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+}
+
+.app.dark .auth-form,
+.app.dark .auth-user {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.app.light .auth-form,
+.app.light .auth-user {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.auth-tab {
+  justify-content: center;
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+.app.dark .auth-tab {
+  background: rgba(255, 255, 255, 0.06);
+  color: #c7d7f0;
+}
+
+.app.light .auth-tab {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.auth-tab.active {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+}
+
+.auth-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+
+.auth-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-success {
+  margin: 10px 0 0;
+  color: #34d399;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-form .error {
+  margin: 10px 0 0;
+}
+
 
 .search {
   display: flex;
@@ -227,6 +306,13 @@ button:active { transform: translateY(0); }
   margin: 6px 0;
   font-size: 15px;
   font-weight: 500;
+}
+
+.weather-description {
+  opacity: 0.55;
+  font-size: 13px;
+  text-transform: capitalize;
+  margin-bottom: 16px !important;
 }
 
 .card-icon { opacity: 0.9; }
@@ -441,6 +527,20 @@ button:active { transform: translateY(0); }
 
 @media (max-width: 600px) {
   h1 { font-size: 28px; }
+
+  .auth-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-fields button,
+  .auth-user button {
+    justify-content: center;
+  }
+
+  .auth-user {
+    align-items: stretch;
+    flex-direction: column;
+  }
 
   .search {
     flex-direction: column;
